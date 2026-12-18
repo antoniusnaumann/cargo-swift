@@ -22,8 +22,10 @@ jobs:
         target: [
             "platform=macOS,arch=x86_64",
             "generic/platform=iOS",
-            # 'platform=iOS Simulator,os=latest'
           ]
+        include:
+          - path: ./swift-examples/hello-world-macro/greeter
+            target: generic/platform=iOS Simulator
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
